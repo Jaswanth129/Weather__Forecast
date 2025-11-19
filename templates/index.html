@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Weather App</title>
+    <!-- Link CSS via Flask static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+
+        <!-- Flask form to submit city -->
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city name" required />
+            <button type="submit">Get Weather</button>
+        </form>
+
+        <!-- Display weather from Flask -->
+        {% if weather %}
+            {% if weather.error %}
+                <div class="weather-box">
+                    <p>{{ weather.error }}</p>
+                </div>
+            {% else %}
+                <div class="weather-box">
+                    <h2>{{ weather.name }}</h2>
+                    <p>Temperature: {{ weather.main.temp }}°C</p>
+                    <p>Humidity: {{ weather.main.humidity }}%</p>
+                    <p>Condition: {{ weather.weather[0].description }}</p>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <h2>Favorite Cities</h2>
+        <ul id="favoritesList"></ul>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    
+    <!-- Link JS via Flask static folder -->
+    <script src="{{ url_for('static', filename='firebase-config.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
